@@ -98,7 +98,7 @@ export function Home({ theme }: HeroProps) {
       <div
         className="hero-bg"
         style={{
-          backgroundImage: `url(${theme === "light" ? "/whitee.png" : "/blacek.png"
+          backgroundImage: `url(${theme === "light" ? "white.png" : "black.png"
             })`,
         }}
       />
