@@ -57,7 +57,7 @@ const ROWS: SkillRow[][] = [
       items: [
         { name: "TensorFlow", level: 70 },
         { name: "PyTorch", level: 75 },
-        { name: "OpenCV", level: 80 },
+        { name: "OpenC", level: 80 },
         { name: "Faster R-CNN", level: 80 },
         { name: "Flutter", level: 80 },
       ],
