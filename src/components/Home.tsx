@@ -40,7 +40,7 @@ export function Home({ theme }: HeroProps) {
   // 🔥 TEXTS
   const workText = "VC HOST | TECHNICAL | HIGH COURT MADURAI  ";
   const rolesText =
-    "Artificial Intelligence Engineer | Frontend Developer | Tech Explorer";
+    "Artificial Intelligence Engineer | Full Stack Developer | Tech Explorer";
 
   // 🔥 STATES
   const [typedWork, setTypedWork] = useState("");

@@ -1,85 +1,160 @@
-# 💻 Kunj Desai — Portfolio Website 2
-Welcome to my personal portfolio website built with **React.js**, **Framer Motion**,**Figma for Design** and **modern UI design** principles.
-It showcases my work, projects, skills, and journey as a developer passionate about **AI, ML, and Web Technologies**.
+# 🚀 SM Portfolio — Subramani's Personal Portfolio
 
-🌐 **Website:** [[[kunj-Portfolio]]](https://kunj-desai.Netligy.app/)
+A sleek, fully responsive personal portfolio website built with **React + TypeScript + Vite**, featuring smooth animations, dark/light theme toggle, an intro video splash screen, and sections for About, Projects, Gallery, Skills, Certificates, Resume, Blog, and Contact.
 
-🖼️ **Screenshots**
-
-<img width="1906" height="996" alt="image" src="https://github.com/user-attachments/assets/6af39e75-5193-40c8-8647-895624cf75b6" />
-<img width="1919" height="995" alt="image" src="https://github.com/user-attachments/assets/7e734995-418f-4493-9bb3-955140c85488" />
-<img width="1919" height="988" alt="image" src="https://github.com/user-attachments/assets/cd87a897-50e0-4c96-94be-43e0846bc238" />
-<img width="1919" height="989" alt="image" src="https://github.com/user-attachments/assets/55400ed0-3b2a-4c88-ae61-a3ebe735a436" />
 ---
 
-## 🚀 Features
+## 🌐 Live Demo
 
-* 🎨 **Modern UI/UX** with black-based aesthetic theme used **FIgma Design**
-* ⚡ Smooth **Framer Motion** animations
-* 💼 **Projects, Resume, and Contact sections**
-* 🧠 Tech-focused portfolio highlighting AI/ML projects
-* 📨 Functional contact form powered by **EmailJS**
-* 🧩 Responsive design for all screen sizes
+> _Deployed via Vercel — link goes here_
+
+---
+
+## ✨ Features
+
+- 🎬 **Intro Video Splash** — Cinematic intro screen before the main content loads
+- 🌗 **Dark / Light Theme** — Persistent theme toggle with `localStorage`
+- 🏠 **Hero Section** — Animated typing effect, role tags, social links, and info cards
+- 👤 **About Section** — Scroll-driven image reveal, animated counters, hobbies grid
+- 💼 **Projects** — Showcase of AI/ML and software projects
+- 🖼️ **Gallery** — Photo gallery with a dedicated full-page gallery viewer
+- 🛠️ **Skills** — Visual breakdown of technical skills
+- 📜 **Certificates** — Certificates display section
+- 📄 **Resume** — Embedded/downloadable resume
+- 📝 **Blog** — Curated blog/article section
+- 📬 **Contact** — Contact form powered by EmailJS
+- 🔢 **Floating Nav** — Always-accessible floating navigation bar
+- ⚡ **Framer Motion** — Smooth entrance and scroll animations throughout
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Category            | Tools / Libraries                        |
-| ------------------- | ---------------------------------------- |
-| **Frontend**        | React.js, HTML5, CSS3,Typescript,tailwind CSS ,Figma |
-| **Styling**         | Tailwind CSS / Custom CSS                |
-| **Animation**       | Framer Motion                            |
-| **Contact Form**    | EmailJS                                  |
-| **Version Control** | Git & GitHub                             |
-| **Deployment**      | Vercel / Netlify                         |
+| Category        | Technology                                                                 |
+|-----------------|----------------------------------------------------------------------------|
+| Framework       | [React 18](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) |
+| Build Tool      | [Vite](https://vitejs.dev/)                                                |
+| Styling         | [Tailwind CSS](https://tailwindcss.com/) + Custom CSS                     |
+| Animations      | [Framer Motion](https://www.framer.com/motion/)                           |
+| UI Components   | [Radix UI](https://www.radix-ui.com/) + [shadcn/ui](https://ui.shadcn.com/) |
+| Icons           | [Lucide React](https://lucide.dev/) + [React Icons](https://react-icons.github.io/react-icons/) |
+| Email           | [EmailJS](https://www.emailjs.com/)                                       |
+| Routing         | [React Router DOM v7](https://reactrouter.com/)                           |
+| Deployment      | [Vercel](https://vercel.com/)                                             |
 
 ---
 
-## ⚙️ Setup Instructions
+## 📁 Project Structure
 
-To run this project locally:
-
-```bash
-# 1️⃣ Clone the repository
-git clone https://github.com/kunj2803/kunj-portfolio2.git
-
-# 2️⃣ Navigate to project directory
-cd kunjdesai-portfolio
-
-# 3️⃣ Install dependencies
-npm install
-
-# 4️⃣ Run development server
-npm start or npm run dev
+```
+SM-Portfolio/
+├── public/                   # Static assets (images, resume, icons, certs, gallery)
+│   ├── certs/                # Certificate images
+│   └── gallery/              # Gallery images
+├── src/
+│   ├── assets/               # Personal & Photography assets
+│   ├── components/           # All page sections as React components
+│   │   ├── Home.tsx          # Hero/landing section
+│   │   ├── About.tsx         # About me section
+│   │   ├── Projects.tsx      # Projects showcase
+│   │   ├── Gallery.tsx       # Gallery section
+│   │   ├── GalleryPage.tsx   # Full-page gallery viewer
+│   │   ├── Skills.tsx        # Skills section
+│   │   ├── Certificates.tsx  # Certificates section
+│   │   ├── Resume.tsx        # Resume section
+│   │   ├── Blog.tsx          # Blog section
+│   │   ├── Contact.tsx       # Contact form
+│   │   ├── Navbar.tsx        # Top navigation bar
+│   │   ├── FloatingNav.tsx   # Floating navigation
+│   │   ├── IntroVideo.tsx    # Intro splash screen
+│   │   ├── ThemeToggle.tsx   # Dark/light mode toggle
+│   │   └── ui/               # Reusable shadcn/ui components
+│   ├── styles/               # Global styles
+│   ├── App.tsx               # Root app component
+│   └── main.tsx              # Entry point
+├── index.html
+├── tailwind.config.js
+├── vite.config.ts
+├── vercel.json               # Vercel deployment config
+└── package.json
 ```
 
-Now open [http://localhost:3000](http://localhost:3000) in your browser 🚀
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) v18+
+- [npm](https://www.npmjs.com/) or [pnpm](https://pnpm.io/)
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/your-username/SM-Portfolio.git
+cd SM-Portfolio
+
+# Install dependencies
+npm install
+```
+
+### Running Locally
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+### Building for Production
+
+```bash
+npm run build
+```
+
+Output is in the `build/` directory.
+
+### Preview Production Build
+
+```bash
+npm run preview
+```
+
+---
+
+## 🌍 Deployment
+
+This project is configured for **Vercel** deployment.
+
+```json
+// vercel.json
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "build",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
+```
+
+Simply connect your GitHub repository to Vercel and it will auto-deploy on every push.
 
 ---
 
 ## 📬 Contact
 
-If you’d like to collaborate or just say hi 👋, feel free to reach out!
-
-* 📧 **Email:** [kunjd2803@gmail.com](mailto:kunjd2803@gmail.com)
-* 💼 **LinkedIn:** [linkedin.com/in/kunj-desai-07717b293](https://www.linkedin.com/in/kunj-desai-07717b293/)
-
----
-
-## 🌟 Deployment
-
-Deployed seamlessly on **Vercel** and **Netlify** for continuous integration and fast CDN delivery.
-Every push to the `main` branch triggers an automatic rebuild and deployment.
+| Platform   | Link |
+|------------|------|
+| 📧 Email   | [subramani@email.com](mailto:subramani@email.com) |
+| 💼 LinkedIn | [linkedin.com/in/subramani](https://linkedin.com) |
+| 🐙 GitHub  | [github.com/subramani](https://github.com) |
+| 📸 Instagram | [instagram.com/subramani](https://instagram.com) |
 
 ---
 
-### 🏁 License
+## 📄 License
 
-This project is open source and available under the [MIT License](LICENSE).
-Feel free to fork, use, and build upon it ⭐
+This project is for personal portfolio use. Feel free to use it as inspiration — if you do, a star ⭐ would be appreciated!
 
 ---
 
-> *“Showcasing my work and passion through technology 💻”*
-
+<p align="center">Made with ❤️ by <strong>Subramani</strong> · © 2026</p>

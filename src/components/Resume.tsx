@@ -191,6 +191,7 @@ export function Resume({ theme }: ResumeProps) {
               "- Fruit Detection Calorie Finder",
               "- E-Book",
               "- Object Detection",
+              "- Portfolio Website",
             ].map((project, i) => (
               <motion.li
                 key={i}
