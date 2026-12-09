@@ -20,10 +20,11 @@
   position: relative;
   padding-top: 5rem;
   padding-bottom: 5rem;
-  margin: 0 5%;
-  /* responsive margin */
+  margin: 0 auto;
+  padding-left: 5%;
+  padding-right: 5%;
+  max-width: 100%;
   color: inherit;
-  /* inherit global text color */
   overflow: hidden;
 }
 
@@ -98,7 +99,7 @@
 }
 
 :root {
-  --c-text: #000000;
+  --c-text: #dd1717;
 }
 
 /* Skills Table */
@@ -276,4 +277,75 @@
   --skill-fill: linear-gradient(90deg, #7c3aed, #4f46e5, #06b6d4, #7c3aed);
   --skill-glow: #8b5cf6;
   --skill-text-grad: linear-gradient(90deg, #c084fc, #818cf8);
+}
+/* ============================================
+   SKILLS � EXTRA MOBILE HARDENING
+============================================ */
+
+@media (max-width: 600px) {
+  .skills-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .skills-title {
+    font-size: 2rem;
+  }
+
+  .skills-stage {
+    height: 320px !important;
+  }
+
+  .skill-circle {
+    width: 70px;
+    height: 70px;
+  }
+
+  .skill-circle img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .skill-circle span {
+    font-size: 10px;
+  }
+
+  .skills-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .skill-box {
+    padding: 1rem;
+  }
+
+  .skill-box h3 {
+    font-size: 1rem;
+  }
+
+  .skill-item-header {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .skills-stage {
+    height: 280px !important;
+  }
+
+  .skill-circle {
+    width: 60px;
+    height: 60px;
+  }
+
+  .skill-circle img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .skill-circle span {
+    font-size: 9px;
+  }
 }

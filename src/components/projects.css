@@ -7,8 +7,9 @@
 }
 
 .projects-card {
-  margin: 100px;
+  margin: 60px auto;
   padding: 30px;
+  max-width: 1400px;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;

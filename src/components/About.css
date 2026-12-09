@@ -6,7 +6,7 @@
 
 /* ============== FULLSCREEN INTRO TEXT (UNCHANGED) ============== */
 .about-intro-screen {
-  height: 100vh;
+  height: 50vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -355,6 +355,9 @@
 .about-hobbies {
   background: var(--c-bg);
   padding-top: 0.8rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  overflow: hidden;
 }
 
 .about-hobbies h2 {
@@ -369,6 +372,7 @@
   margin-left: 200px;
   display: flex;
   gap: 0.5rem;
+  flex-wrap: wrap;
   margin-bottom: 20px;
 }
 
@@ -593,5 +597,103 @@
 
   .counter-box h3 {
     font-size: 2rem;
+  }
+}
+/* ============================================
+   ABOUT � EXTRA MOBILE HARDENING
+============================================ */
+
+/* Prevent about wrapper from overflowing */
+.about-wrapper {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* On tablet and below, disable the sticky scroll animation
+   so the about image never causes horizontal overflow */
+@media (max-width: 992px) {
+  .about-wrapper {
+    overflow: visible;
+  }
+
+  .about-extra {
+    padding: 4rem 1.5rem;
+    max-width: 100%;
+  }
+
+  .about-counters {
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .counter-box {
+    width: 180px;
+  }
+
+  .about-hobbies h2,
+  .hobby-grid {
+    margin-left: 0 !important;
+  }
+
+  .hobby-grid {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-extra {
+    padding: 3rem 1rem;
+    gap: 2rem;
+  }
+
+  .counter-box {
+    width: 140px;
+    padding: 1.4rem 0.8rem;
+  }
+
+  .counter-box h3 {
+    font-size: 1.8rem;
+  }
+
+  .about-hobbies {
+    padding: 1rem 0.75rem 2rem;
+  }
+
+  .about-hobbies h2 {
+    font-size: 1.7rem;
+    text-align: center;
+    margin-left: 0 !important;
+  }
+
+  .hobby-grid {
+    margin-left: 0 !important;
+    padding: 0;
+  }
+
+  .hobby {
+    font-size: 0.82rem;
+    padding: 0.6rem 0.9rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .counter-box {
+    width: 130px;
+    padding: 1.2rem 0.6rem;
+  }
+
+  .counter-box h3 {
+    font-size: 1.6rem;
+  }
+
+  .about-info .info-inner h2 {
+    font-size: 1.4rem;
+  }
+
+  .about-info .info-inner p {
+    font-size: 0.82rem;
   }
 }

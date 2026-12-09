@@ -34,7 +34,7 @@ export default function App() {
     <>
       {/* 🔥 MOVE TOGGLE HERE (OUTSIDE MAIN WRAPPER) */}
       <ThemeToggle theme={theme} setTheme={setTheme} />
-      <div className="bg-white dark:bg-black min-h-screen relative overflow-x-hidden transition-colors duration-300">
+      <div className="bg-white dark:bg-black min-h-screen relative overflow-x-hidden w-full max-w-full transition-colors duration-300">
 
         {/* Navbar always visible */}
         {!openGalleryPage && (

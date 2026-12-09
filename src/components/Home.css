@@ -1,43 +1,52 @@
-/* HERO SECTION */
+/* =====================================================
+   HERO SECTION — BASE (desktop)
+===================================================== */
 .hero {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   min-height: 100vh;
   position: relative;
   color: var(--text);
   overflow: hidden;
   padding-left: 10%;
-  transition: all 0.3s ease;
+  transition: background 0.3s ease, color 0.3s ease;
+  width: 100%;
+  box-sizing: border-box;
 }
 
-/* BACKGROUND IMAGE */
+/* =====================================================
+   BACKGROUND IMAGE — desktop full-bleed landscape
+===================================================== */
 .hero-bg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  background-image: var(--hero-bg);
   background-size: cover;
-  background-position: center;
+  background-position: center top;
   background-repeat: no-repeat;
   z-index: 0;
-  filter: brightness(1);
-  transition: all 0.3s ease;
+  transition: background-image 0.3s ease;
 }
 
-/* LEFT CONTENT */
+/* =====================================================
+   CONTENT LAYER
+===================================================== */
 .hero-content {
   margin-top: 120px;
+  margin-bottom: 60px;
   position: relative;
   z-index: 2;
   max-width: 600px;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 20px;
-  /* keep global spacing */
 }
 
-/* HEADINGS */
+/* =====================================================
+   HEADINGS
+===================================================== */
 .hero-name {
   font-size: 4rem;
   font-weight: 200;
@@ -59,7 +68,6 @@
   border-radius: 1px;
 }
 
-/* GRADIENT TEXT */
 .gradient-text {
   background: linear-gradient(to right, #8e2de2, #4a00e0, #ff0080);
   -webkit-background-clip: text;
@@ -67,32 +75,36 @@
   color: transparent;
 }
 
-/* 🔥 FIXED TYPING GROUP */
+/* =====================================================
+   MOBILE AVATAR — hidden on desktop
+===================================================== */
+.hero-avatar-wrap {
+  display: none; /* only shown on mobile via media query */
+}
+
+/* =====================================================
+   TYPING GROUP
+===================================================== */
 .typing-group {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  /* 👈 CONTROL GAP HERE */
 }
 
-/* TEXT */
 .hero-intro {
   font-size: 1.2rem;
   color: var(--text-muted);
   margin: 0;
-  /* 🔥 REMOVE EXTRA SPACE */
-  line-height: 1.2;
-  /* 🔥 TIGHT TEXT */
+  line-height: 1.3;
+  word-break: break-word;
 }
 
-/* TYPING EFFECT STYLE */
 .hero-intro.typing-effect {
   color: var(--text);
   font-weight: 500;
   text-shadow: 0 0 8px rgba(0, 245, 255, 0.7);
 }
 
-/* 🔥 FIRST LINE → designation (lighter) */
 .typing-group .hero-intro:first-child {
   font-size: 1rem;
   opacity: 0.8;
@@ -108,7 +120,9 @@
   color: transparent;
 }
 
-/* ROLES TAGS */
+/* =====================================================
+   ROLE TAGS
+===================================================== */
 .hero-roles {
   display: flex;
   flex-wrap: wrap;
@@ -131,19 +145,24 @@
   box-shadow: 0 0 10px #ff3f73;
 }
 
-/* INFO CARDS */
+/* =====================================================
+   INFO CARDS
+===================================================== */
 .hero-info {
   display: flex;
-  gap: 1rem;
-  margin-bottom: 2rem;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
 }
 
 .info-card {
   background: var(--accent);
   padding: 12px 16px;
   border-radius: 12px;
-  min-width: 140px;
+  min-width: 110px;
+  flex: 1 1 110px;
   transition: 0.3s ease;
+  box-sizing: border-box;
 }
 
 .info-card h4 {
@@ -155,14 +174,17 @@
 .info-card p {
   margin: 2px 0 0 0;
   font-size: 0.85rem;
+  word-break: break-word;
 }
 
-/* SOCIALS */
+/* =====================================================
+   SOCIAL LINKS
+===================================================== */
 .hero-socials {
   display: flex;
   gap: 4rem;
   flex-wrap: wrap;
-  margin-top: 50px;
+  margin-top: 30px;
   margin-left: 30px;
 }
 
@@ -181,6 +203,8 @@
 .social-icons {
   display: flex;
   gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .social-icon {
@@ -196,43 +220,44 @@
   transform: scale(1.15);
 }
 
-/* ARROW */
+/* =====================================================
+   SCROLL ARROW
+===================================================== */
 .hero-arrow {
-  margin-top: 50px;
-  margin-left: 700px;
+  margin-top: 30px;
+  margin-left: 0;
+  align-self: center;
   color: var(--cd);
 }
 
-/* ================= RESPONSIVE ================= */
-
+/* =====================================================
+   TABLET  ≤ 992px  — still uses background image
+===================================================== */
 @media (max-width: 992px) {
   .hero {
     padding-left: 0;
     justify-content: center;
+    align-items: flex-start;
     text-align: center;
+  }
+
+  .hero-bg {
+    background-position: center top;
   }
 
   .hero-content {
     margin-top: 100px;
     align-items: center;
     padding: 0 2rem;
+    max-width: 100%;
   }
 
-  .hero-name {
-    font-size: 3rem;
-  }
+  .hero-name      { font-size: 3rem; }
+  .hero-name-line { font-size: 3.5rem; }
 
-  .hero-name-line {
-    font-size: 3.5rem;
-  }
+  .hero-line { margin: 0.8rem auto 0; }
 
-  .hero-line {
-    margin: 0.8rem auto 0;
-  }
-
-  .hero-roles {
-    justify-content: center;
-  }
+  .hero-roles { justify-content: center; }
 
   .hero-info {
     justify-content: center;
@@ -244,78 +269,241 @@
     gap: 2rem;
     justify-content: center;
   }
-
-  .hero-arrow {
-    margin-left: 0;
-  }
 }
 
-/* SMALL DEVICES */
+/* =====================================================
+   MOBILE  ≤ 600px
+   ─────────────────────────────────────────────────
+   REDESIGN: drop the landscape background image
+   entirely and replace with:
+     • deep gradient background (matches site palette)
+     • circular profile photo floated above the name
+     • all existing content below — unchanged
+   ─────────────────────────────────────────────────
+   Layout on screen:
+   ┌─────────────────────────┐
+   │  [gradient bg]          │
+   │                         │
+   │     ┌─────────┐         │
+   │     │  photo  │  ← 130px circle
+   │     └─────────┘         │
+   │  ✦ pulse ring behind it │
+   │                         │
+   │  Hi! I'm                │
+   │  SUBRAMANI              │
+   │  ─────────              │
+   │  typing text            │
+   │  role tags              │
+   │  info cards             │
+   │  socials                │
+   │  ↓                      │
+   └─────────────────────────┘
+===================================================== */
 @media (max-width: 600px) {
+
+  /* 1. Kill the landscape background image */
+  .hero-bg {
+    display: none;
+  }
+
+  /* 2. The section itself becomes the gradient canvas */
   .hero {
-    padding: 4rem 1.2rem;
+    min-height: 100svh;
+    padding: 0;
+    align-items: flex-start;
+    overflow: visible;
+    /* dark theme gradient */
+    background: linear-gradient(
+      160deg,
+      #0a0a1a 0%,
+      #0d0d2b 30%,
+      #12003a 60%,
+      #1a0030 100%
+    );
   }
 
+  /* light theme override */
+  .root .hero,
+  html:not(.dark) .hero {
+    background: linear-gradient(
+      160deg,
+      #e8f4fd 0%,
+      #dde8ff 35%,
+      #ede0ff 65%,
+      #f5e6ff 100%
+    );
+  }
+
+  /* 3. Show the avatar ring + photo */
+  .hero-avatar-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 90px;   /* clears the fixed navbar */
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* glowing pulse ring */
+  .hero-avatar-wrap::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: transparent;
+    border: 2px solid rgba(142, 45, 226, 0.5);
+    animation: heroAvatarPulse 2.4s ease-in-out infinite;
+  }
+
+  .hero-avatar-wrap::after {
+    content: "";
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1px solid rgba(74, 0, 224, 0.3);
+    animation: heroAvatarPulse 2.4s ease-in-out infinite 0.6s;
+  }
+
+  @keyframes heroAvatarPulse {
+    0%   { transform: scale(0.95); opacity: 0.7; }
+    50%  { transform: scale(1.05); opacity: 0.3; }
+    100% { transform: scale(0.95); opacity: 0.7; }
+  }
+
+  /* circular photo */
+  .hero-avatar {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 80% 80%;
+    position: relative;
+    z-index: 1;
+
+    /* Keep existing border and shadow */
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    box-shadow:
+        0 0 0 3px #8e2de2,
+        0 0 24px rgba(142, 45, 226, 0.6),
+        0 0 48px rgba(74, 0, 224, 0.3);
+}
+
+  /* 4. Content adjustments */
   .hero-content {
-    margin-top: 60px;
+    margin-top: 0;        /* avatar handles top spacing */
+    margin-bottom: 50px;
+    padding: 0 1.2rem;
     gap: 14px;
+    width: 100%;
+    max-width: 100%;
+    align-items: center;
+    text-align: center;
   }
 
-  .hero-name {
-    font-size: 2.2rem;
-  }
+  .hero-name      { font-size: 2.2rem; line-height: 1.1; }
+  .hero-name-line { font-size: 2.6rem; }
 
-  .hero-name-line {
-    font-size: 2.8rem;
-  }
+  .hero-line { margin: 0.8rem auto 0; }
 
-  .hero-intro {
-    font-size: 1rem;
-  }
+  .hero-intro { font-size: 0.95rem; }
+  .typing-group .hero-intro:last-child { font-size: 1rem; }
+
+  .hero-roles { justify-content: center; }
 
   .role-tag {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
+    padding: 5px 11px;
   }
 
-  .social-icon {
-    width: 40px;
-    height: 40px;
+  .hero-info {
+    justify-content: center;
+    flex-wrap: wrap;
   }
+
+  .info-card {
+    padding: 10px 12px;
+    min-width: 100px;
+    flex: 1 1 100px;
+  }
+
+  .info-card h4 { font-size: 0.78rem; }
+  .info-card p  { font-size: 0.72rem; }
 
   .hero-socials {
-    gap: 1.5rem;
+    margin-left: 0;
+    gap: 1.2rem;
+    margin-top: 20px;
+    justify-content: center;
   }
 
-  .hero-arrow {
-    margin-top: 30px;
-  }
+  .social-icons { gap: 10px; justify-content: center; }
+  .social-icon  { width: 38px; height: 38px; }
+
+  .hero-arrow { margin-top: 20px; }
 }
 
-/* EXTRA SMALL */
+/* =====================================================
+   EXTRA SMALL  ≤ 430px
+===================================================== */
 @media (max-width: 430px) {
-  .hero-name {
-    font-size: 1.9rem;
+  .hero-name      { font-size: 1.9rem; }
+  .hero-name-line { font-size: 2.3rem; }
+
+  .info-card {
+    min-width: 90px;
+    flex: 1 1 90px;
   }
 
-  .hero-name-line {
-    font-size: 2.3rem;
-  }
-
-  .hero-intro {
-    font-size: 0.9rem;
-  }
-
-  .role-tag {
-    font-size: 0.75rem;
-  }
-
-  .social-icon {
-    width: 36px;
-    height: 36px;
-  }
+  .social-icon { width: 34px; height: 34px; }
 }
 
-/* THEME */
+/* =====================================================
+   VERY SMALL  ≤ 375px
+===================================================== */
+@media (max-width: 375px) {
+  .hero-avatar-wrap { margin-top: 80px; margin-bottom: 18px; }
+  .hero-avatar      { width: 110px; height: 110px; }
+
+  .hero-avatar-wrap::before { width: 128px; height: 128px; }
+  .hero-avatar-wrap::after  { width: 148px; height: 148px; }
+
+  .hero-content {
+    padding: 0 0.9rem;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+
+  .hero-name      { font-size: 1.7rem; }
+  .hero-name-line { font-size: 2rem; }
+  .hero-intro     { font-size: 0.85rem; }
+
+  .typing-group .hero-intro:last-child { font-size: 0.9rem; }
+
+  .info-card {
+    min-width: 80px;
+    flex: 1 1 80px;
+    padding: 8px 10px;
+  }
+
+  .info-card h4 { font-size: 0.72rem; }
+  .info-card p  { font-size: 0.68rem; }
+
+  .role-tag { font-size: 0.7rem; padding: 4px 9px; }
+
+  .social-icon  { width: 30px; height: 30px; }
+
+  .hero-socials { gap: 0.9rem; margin-top: 16px; }
+  .hero-arrow   { margin-top: 16px; }
+}
+
+/* =====================================================
+   THEME VARIABLES
+===================================================== */
 [data-theme="dark"] {
   --bg: #0f0f0f;
   --text: #fff;
@@ -334,11 +522,5 @@
   --line: #000;
 }
 
-/* ARROW COLOR */
-.root {
-  --cd: #000;
-}
-
-.dark {
-  --cd: #fff;
-}
+.root { --cd: #000; }
+.dark { --cd: #fff; }

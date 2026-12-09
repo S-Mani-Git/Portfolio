@@ -261,3 +261,82 @@
   --resume-chip-text: #e9d5ff;
   --resume-chip-glow: rgba(139, 92, 246, 0.45);
 }
+/* ============================================
+   RESUME — MOBILE HARDENING
+============================================ */
+
+@media (max-width: 768px) {
+  .resume-section {
+    padding: 60px 0;
+  }
+
+  .resume-container {
+    padding: 0 16px;
+  }
+
+  .profile-box {
+    padding: 20px 16px;
+  }
+
+  .profile-name {
+    font-size: 1.5rem;
+  }
+
+  .profile-info {
+    font-size: 0.9rem;
+    word-break: break-word;
+  }
+
+  .resume-heading h3 {
+    font-size: 1.3rem;
+  }
+
+  .resume-card {
+    padding: 14px 16px;
+  }
+
+  .skill-tags {
+    gap: 8px;
+  }
+
+  .skill-chip {
+    padding: 7px 12px;
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .resume-section {
+    padding: 40px 0;
+  }
+
+  .resume-title {
+    font-size: 2rem;
+    letter-spacing: 1px;
+  }
+
+  .download-btn {
+    padding: 12px 20px;
+    font-size: 0.9rem;
+  }
+
+  .icon-box {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 375px) {
+  .resume-title {
+    font-size: 1.7rem;
+  }
+
+  .profile-name {
+    font-size: 1.3rem;
+  }
+
+  .skill-chip {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+}

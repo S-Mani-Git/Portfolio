@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { GalleryVerticalEnd } from "lucide-react";
+import "./Gallery.css";
 
 interface GalleryProps {
   theme: "light" | "dark";          // still here if you need it elsewhere
@@ -38,13 +39,7 @@ export function Gallery({ theme, onOpenGalleryPage }: GalleryProps) {
         initial={{ opacity: 0, y: -40 }}
         animate={loaded && isInView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 1, ease: "easeOut" }}
-        style={{
-          textAlign: "center",
-          fontSize: "64px",
-          fontWeight: 400,
-          letterSpacing: "2px",
-          marginBottom: "30px",
-        }}
+        className="gallery-section-title"
       >
         My{" "}
         <span
@@ -59,14 +54,7 @@ export function Gallery({ theme, onOpenGalleryPage }: GalleryProps) {
       </motion.h1>
 
       {/* ===== HERO IMAGE + CONTENT ===== */}
-      <div
-        style={{
-          width: "100%",
-          height: "85vh",
-          position: "relative",
-          overflow: "hidden",
-        }}
-      >
+      <div className="gallery-hero-wrapper">
         {/* IMAGE ZOOM-IN ON LOAD */}
         <motion.img
           src="./1 (2).jpg"
@@ -88,23 +76,10 @@ export function Gallery({ theme, onOpenGalleryPage }: GalleryProps) {
           initial={{ opacity: 0, x: -50 }}
           animate={loaded && isInView ? { opacity: 1, x: 0 } : {}}
           transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
-          style={{
-            position: "absolute",
-            top: "50%",
-            left: "10%",
-            transform: "translateY(-50%)",
-          }}
+          className="gallery-overlay-text"
         >
-          <h2
-            style={{
-              fontSize: "52px",
-              fontWeight: "700",
-              display: "flex",
-              alignItems: "center",
-              gap: "12px",
-            }}
-          >
-            <GalleryVerticalEnd size={52} />
+          <h2 className="gallery-overlay-title">
+            <GalleryVerticalEnd size={40} />
             A Journey Captured in Frames
           </h2>
 
@@ -114,18 +89,7 @@ export function Gallery({ theme, onOpenGalleryPage }: GalleryProps) {
             transition={{ delay: 0.8, duration: 0.7 }}
             whileHover={{ scale: 1.07 }}
             whileTap={{ scale: 0.97 }}
-            style={{
-              marginTop: "30px",
-              padding: "15px 40px",
-              background: "var(--gallery-cta-bg)",
-              color: "var(--gallery-cta-text)",
-              fontSize: "20px",
-              fontWeight: "600",
-              borderRadius: "12px",
-              border: "none",
-              cursor: "pointer",
-              transition: "0.25s ease",
-            }}
+            className="gallery-cta-btn"
             onClick={onOpenGalleryPage}
           >
             View My Gallery →

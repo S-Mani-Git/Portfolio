@@ -109,6 +109,15 @@ export function Home({ theme }: HeroProps) {
         initial="hidden"
         animate="visible"
       >
+        {/* ── MOBILE ONLY: circular profile photo ── */}
+        <motion.div className="hero-avatar-wrap" variants={itemVariants}>
+          <img
+            src="/black.png"
+            alt="Subramani"
+            className="hero-avatar"
+          />
+        </motion.div>
+
         <motion.h1 className="hero-name" variants={itemVariants}>
           Hi! I’m <br />
           <span className="gradient-text hero-name-line">SUBRAMANI</span>

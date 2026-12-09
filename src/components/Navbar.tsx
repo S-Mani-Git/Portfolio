@@ -42,8 +42,8 @@ export function Navbar() {
             className="absolute left-4 top-1/2 -translate-y-1/2 flex items-center gap-3"
           >
             {/* KD Logo (smaller circle) */}
-            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-left shrink-0">
-              <span className="text-white font-bold text-lg md:text-xl">SM</span>
+            <div className="w-10 h-10 md:w-14 md:h-14 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shrink-0">
+              <span className="text-white font-bold text-sm md:text-base">SM</span>
             </div>
 
             {/* Name + Subtitle */}
@@ -58,7 +58,7 @@ export function Navbar() {
           </motion.div>
 
           {/* CENTER: Nav Links */}
-          <div className="hidden md:flex justify-center gap-12">
+          <div className="hidden md:flex justify-center gap-6 lg:gap-12">
             {navItems.map((item, idx) => (
               <motion.button
                 key={item}
@@ -66,7 +66,7 @@ export function Navbar() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.05 }}
                 onClick={() => scrollToSection(item)}
-                className="text-gray-900 dark:text-white/80 hover:text-blue-500 dark:hover:text-purple-400 transition-colors text-lg md:text-xl font-semibold relative group"
+                className="text-gray-900 dark:text-white/80 hover:text-blue-500 dark:hover:text-purple-400 transition-colors text-sm lg:text-base xl:text-xl font-semibold relative group"
               >
                 {item}
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-600 group-hover:w-full transition-all duration-300"></span>

@@ -84,7 +84,7 @@ export function Contact({ theme }: ContactProps) {
           initial={{ x: 100, opacity: 0 }}
           whileInView={{ x: 0, opacity: 1 }}
           viewport={{ once: false }}
-          className="text-4xl md:text-5xl text-gray-900 dark:text-white text-right mb-12"
+          className="text-3xl md:text-4xl lg:text-5xl text-gray-900 dark:text-white text-center md:text-right mb-12 break-words"
         >
           Get In{" "}
           <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">

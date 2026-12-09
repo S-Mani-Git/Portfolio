@@ -101,6 +101,18 @@
   padding: 60px 80px;
 }
 
+@media (max-width: 1024px) {
+  .category-section {
+    padding: 40px 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .category-section {
+    padding: 24px 16px;
+  }
+}
+
 .category-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -601,5 +613,114 @@
 
   .skill-progress {
     height: 6px !important;
+  }
+}
+/* ============================================
+   GALLERY PAGE — EXTRA MOBILE HARDENING
+============================================ */
+
+/* Prevent horizontal overflow */
+.gallery-container {
+  overflow-x: hidden;
+}
+
+/* Responsive navbar links */
+@media (max-width: 1024px) {
+  .gallery-links {
+    gap: 24px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .gallery-navbar {
+    flex-wrap: wrap;
+    padding: 10px 16px !important;
+    gap: 10px;
+  }
+
+  .gallery-title {
+    font-size: 22px;
+  }
+
+  .gallery-links {
+    gap: 14px;
+    font-size: 14px;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .gallery-links p {
+    font-size: 13px;
+  }
+
+  .back-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+  }
+
+  .category-label {
+    font-size: 14px;
+  }
+
+  /* Project feed */
+  .g-projects-feed {
+    gap: 28px;
+  }
+
+  .g-project-card {
+    padding: 14px;
+  }
+
+  .g-carousel {
+    height: 220px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-title {
+    font-size: 18px;
+  }
+
+  .gallery-links {
+    gap: 10px;
+  }
+
+  .gallery-links p {
+    font-size: 12px;
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .g-carousel {
+    height: 180px;
+  }
+}
+
+@media (max-width: 375px) {
+  .gallery-container {
+    font-size: 14px;
+  }
+
+  .gallery-navbar {
+    padding: 8px 10px !important;
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .masonry {
+    column-count: 1 !important;
+    column-gap: 8px;
   }
 }

@@ -141,3 +141,60 @@
   --cert-accent: #8b5cf6;
   --cert-accent-glow: rgba(139, 92, 246, 0.55);
 }
+/* ============================================
+   CERTIFICATES — MOBILE HARDENING
+============================================ */
+
+@media (max-width: 768px) {
+  .cert-section {
+    padding: 50px 0;
+  }
+
+  .cert-wrapper {
+    padding: 20px 16px;
+  }
+
+  .certs-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .cert-card {
+    transform: rotate(0deg) !important;
+    padding: 16px;
+  }
+
+  .cert-img {
+    height: 180px;
+  }
+
+  .cert-tabs {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .cert-tab {
+    padding: 10px 18px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cert-title {
+    font-size: 1.8rem;
+  }
+
+  .cert-img {
+    height: 160px;
+  }
+}
+
+@media (max-width: 375px) {
+  .cert-wrapper {
+    padding: 16px 10px;
+  }
+
+  .cert-title {
+    font-size: 1.5rem;
+  }
+}
