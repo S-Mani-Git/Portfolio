@@ -680,6 +680,7 @@
   margin-bottom: .6rem;
   color: var(--c-accent2);
   filter: drop-shadow(0 0 8px rgba(255, 123, 0, 0.45));
+  transform: translateX(30px);
 }
 
 /* NUMBER GRADIENT */
@@ -4055,7 +4056,7 @@ DARK THEME (example)
   }
 
   .py-4 {
-    padding-block: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 6);
   }
 
   .py-8 {

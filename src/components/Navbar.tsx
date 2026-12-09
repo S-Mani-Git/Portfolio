@@ -42,10 +42,12 @@ export function Navbar() {
             className="absolute left-4 top-1/2 -translate-y-1/2 flex items-center gap-3"
           >
             {/* KD Logo (smaller circle) */}
-            <div className="w-10 h-10 md:w-14 md:h-14 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shrink-0">
-              <span className="text-white font-bold text-sm md:text-base">SM</span>
-            </div>
-
+          <div
+  style={{ width: "30px", height: "30px", minWidth: "30px", minHeight: "30px" }}
+  className="rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shrink-0"
+>
+  <span className="text-white font-bold text-sm">SM</span>
+</div>
             {/* Name + Subtitle */}
             <div className="flex flex-col">
               <span className="text-gray-900 dark:text-white font-semibold text-base md:text-lg">
