@@ -349,3 +349,153 @@
     font-size: 9px;
   }
 }
+
+
+/* =====================================================
+   MOBILE FLOAT STAGE
+   Each icon is position:absolute inside this stage.
+   JS animates left/top per icon � overflow:hidden
+   acts as the hard cage so nothing escapes.
+===================================================== */
+
+.skills-stage--mobile {
+  position: relative;          /* icons are absolute children */
+  width: 100%;
+  height: 420px;               /* tall enough for icons to roam */
+  border-radius: 25px;
+  margin-bottom: 4rem;
+  overflow: hidden;            /* ? the cage: clips any icon that hits the edge */
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 8px var(--accent), 0 0 8px rgba(0, 255, 255, 0.4);
+  box-sizing: border-box;
+}
+
+@media (max-width: 480px) {
+  .skills-stage--mobile { height: 380px; }
+}
+@media (max-width: 375px) {
+  .skills-stage--mobile { height: 340px; }
+}
+
+/* individual floating icon circle */
+.mobile-float-icon {
+  position: absolute;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1.5px solid var(--accent, rgba(0, 255, 255, 0.45));
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.15);
+  cursor: default;
+  user-select: none;
+  /* smooth the rAF movement slightly */
+  transition: box-shadow 0.3s ease;
+  will-change: left, top;
+}
+
+.mobile-float-icon:hover {
+  box-shadow: 0 0 22px var(--accent, rgba(0, 229, 255, 0.6));
+  z-index: 2;
+}
+
+.mobile-float-icon img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.mobile-float-icon span {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--text, #fff);
+  text-align: center;
+  line-height: 1.1;
+  max-width: 68px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 375px) {
+  .mobile-float-icon img  { width: 28px; height: 28px; }
+  .mobile-float-icon span { font-size: 8px; max-width: 56px; }
+}
+
+/* =====================================
+   MOBILE FLOATING SKILLS - FINAL FIX
+===================================== */
+
+@media (max-width: 600px) {
+
+  .skills-stage,
+  .skills-stage--mobile {
+    position: relative;
+    width: 100%;
+    height: 650px !important;
+    min-height: 650px;
+    overflow: hidden;
+    box-sizing: border-box;
+    margin-bottom: 2rem;
+    padding: 0;
+  }
+
+  .skill-circle,
+  .mobile-float-icon {
+    position: absolute;
+    width: 65px !important;
+    height: 65px !important;
+    min-width: 65px;
+    min-height: 65px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    box-sizing: border-box;
+    z-index: 1;
+  }
+
+  .skill-circle img,
+  .mobile-float-icon img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    margin-bottom: 0;
+  }
+
+  .skill-circle span,
+  .mobile-float-icon span {
+    font-size: 9px;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+}
+
+/* Extra small mobile */
+@media (max-width: 375px) {
+
+  .skills-stage,
+  .skills-stage--mobile {
+    height: 700px !important;
+    min-height: 700px;
+  }
+
+  .skill-circle,
+  .mobile-float-icon {
+    width: 60px !important;
+    height: 60px !important;
+    min-width: 60px;
+    min-height: 60px;
+  }
+
+  .skill-circle img,
+  .mobile-float-icon img {
+    width: 27px;
+    height: 27px;
+  }
+}

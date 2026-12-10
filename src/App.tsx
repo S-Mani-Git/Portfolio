@@ -39,7 +39,7 @@ export default function App() {
         {/* Navbar always visible */}
         {!openGalleryPage && (
           <>
-            <Navbar />
+            <Navbar theme={theme} setTheme={setTheme} />
             <FloatingNav />
           </>
         )}

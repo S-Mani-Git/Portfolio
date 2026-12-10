@@ -19,7 +19,7 @@ export function ThemeToggle({ theme, setTheme }: ThemeToggleProps) {
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.9 }}
       onClick={toggleTheme}
-      className="fixed top-20  right-6 z-50 w-12 h-12 rounded-full bg-white/10 dark:bg-white/10 backdrop-blur-xl border border-white/20 flex items-center justify-center hover:bg-white/20 transition-colors"
+      className="fixed top-20 right-6 z-50 w-12 h-12 rounded-full bg-white/10 dark:bg-white/10 backdrop-blur-xl border border-white/20 hidden md:flex items-center justify-center hover:bg-white/20 transition-colors"
       aria-label="Toggle theme"
     >
       {theme === 'light' ? (

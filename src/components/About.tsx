@@ -1,15 +1,85 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  Code,
-  Timer,
-  Cpu,
-  Trophy,
-  Gamepad2,
-} from "lucide-react";
-
+import { motion, useInView } from "framer-motion";
+import { Code, Timer, Cpu } from "lucide-react";
 import "./About.css";
 
+/* =====================================================
+   MOBILE DETECTION HOOK
+   Returns true when window width ≤ 992px.
+   Avoids running desktop scroll math on mobile.
+===================================================== */
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== "undefined" && window.innerWidth <= 992
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 992px)");
+    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
+
+  return isMobile;
+}
+
+/* =====================================================
+   FRAMER MOTION VARIANTS  (mobile animations)
+===================================================== */
+const fadeUp = {
+  hidden: { opacity: 0, y: 50 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
+  },
+};
+
+const slideLeft = {
+  hidden: { opacity: 0, x: -70 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.75, ease: [0.16, 1, 0.3, 1] },
+  },
+};
+
+const slideRight = {
+  hidden: { opacity: 0, x: 70 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.75, ease: [0.16, 1, 0.3, 1] },
+  },
+};
+
+const staggerContainer = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.15 } },
+};
+
+const counterVariant = {
+  hidden: { opacity: 0, scale: 0.75 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
+  },
+};
+
+const hobbyVariant = {
+  hidden: { opacity: 0, y: 24 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, ease: "easeOut" },
+  },
+};
+
 export function About() {
+  const isMobile = useIsMobile();
+
+  /* ── desktop state ── */
   const [scrollProgress, setScrollProgress] = useState(0);
   const [titleVisible, setTitleVisible] = useState(false);
   const [infoVisible, setInfoVisible] = useState(false);
@@ -17,19 +87,25 @@ export function About() {
   const [hobbiesVisible, setHobbiesVisible] = useState(false);
 
   const containerRef = useRef<HTMLDivElement>(null);
-  const infoRef = useRef<HTMLDivElement>(null);
-  const extraRef = useRef<HTMLDivElement>(null);
+  const infoRef      = useRef<HTMLDivElement>(null);
+  const extraRef     = useRef<HTMLDivElement>(null);
 
-  /* ===== TITLE REVEAL ===== */
+  /* ── counters shared ── */
+  const counters = [
+    { icon: Code,  label: "Projects Completed",        value: 5  },
+    { icon: Timer, label: "Years Experience in AI",    value: 3  },
+    { icon: Cpu,   label: "Technologies Mastered",     value: 10 },
+  ];
+  const [countValues, setCountValues] = useState(counters.map(() => 0));
+
+  /* =====================================================
+     DESKTOP EFFECTS  (all no-ops when isMobile === true)
+  ===================================================== */
+
+  /* title reveal */
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setTitleVisible(true);
-        } else {
-          setTitleVisible(false);
-        }
-      },
+      ([entry]) => setTitleVisible(entry.isIntersecting),
       { threshold: 0.5 }
     );
     const intro = document.querySelector(".about-intro-screen");
@@ -37,15 +113,15 @@ export function About() {
     return () => observer.disconnect();
   }, []);
 
-  /* ===== IMAGE SCROLL ===== */
+  /* image scroll — desktop only */
   useEffect(() => {
-    const NAVBAR_HEIGHT = 80;
+    if (isMobile) return;
+    const NAVBAR_HEIGHT   = 80;
     const IMAGE_STOP_OFFSET = 60;
 
     const handleScroll = () => {
       if (!containerRef.current) return;
-
-      const rect = containerRef.current.getBoundingClientRect();
+      const rect     = containerRef.current.getBoundingClientRect();
       const scrolled = Math.max(0, NAVBAR_HEIGHT + IMAGE_STOP_OFFSET - rect.top);
       const progress = Math.min(scrolled / (window.innerHeight * 0.25), 1);
       setScrollProgress(progress);
@@ -54,30 +130,27 @@ export function About() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [isMobile]);
 
-  /* ===== WHO AM I REVEAL (whole box + then typing) ===== */
+  /* who am I reveal — desktop only */
   useEffect(() => {
+    if (isMobile) return;
     let triggered = false;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          if (!triggered) {
-            triggered = true;
+        if (entry.isIntersecting && !triggered) {
+          triggered = true;
+          setTimeout(() => {
+            setInfoVisible(true);
             setTimeout(() => {
-              setInfoVisible(true);
-              setTimeout(() => {
-                const el = document.querySelector(".whoami-title");
-                el?.classList.add("type");
-              }, 200);
-            }, 1000);
-          }
-        } else {
+              document.querySelector(".whoami-title")?.classList.add("type");
+            }, 200);
+          }, 1000);
+        } else if (!entry.isIntersecting) {
           triggered = false;
           setInfoVisible(false);
-          const el = document.querySelector(".whoami-title");
-          el?.classList.remove("type");
+          document.querySelector(".whoami-title")?.classList.remove("type");
         }
       },
       { threshold: 0.7 }
@@ -85,77 +158,64 @@ export function About() {
 
     if (infoRef.current) observer.observe(infoRef.current);
     return () => observer.disconnect();
-  }, []);
+  }, [isMobile]);
 
-  /* ===== EXTRA REVEAL ===== */
+  /* extra reveal — desktop only */
   useEffect(() => {
+    if (isMobile) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setExtraVisible(true);
-        } else {
-          setExtraVisible(false);
-          setCountValues(counters.map(() => 0));
-        }
+        setExtraVisible(entry.isIntersecting);
+        if (!entry.isIntersecting) setCountValues(counters.map(() => 0));
       },
       { threshold: 0.3 }
     );
     if (extraRef.current) observer.observe(extraRef.current);
     return () => observer.disconnect();
-  }, []);
+  }, [isMobile]);
 
-  /* ===== HOBBIES REVEAL ===== */
+  /* hobbies reveal — desktop only */
   useEffect(() => {
+    if (isMobile) return;
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setHobbiesVisible(true);
-        } else {
-          setHobbiesVisible(false);
-        }
-      },
+      ([entry]) => setHobbiesVisible(entry.isIntersecting),
       { threshold: 0.3 }
     );
-    const hobbiesElement = document.querySelector(".about-hobbies");
-    if (hobbiesElement) observer.observe(hobbiesElement);
+    const el = document.querySelector(".about-hobbies");
+    if (el) observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [isMobile]);
 
-  /* ===== COUNTERS ===== */
-  const counters = [
-    { icon: Code, label: "Projects Completed", value: 5 },
-    { icon: Timer, label: "Years Experience in Ai", value: 3 },
-    { icon: Cpu, label: "Technologies Mastered", value: 10 },
-    //{ icon: Trophy, label: "LeetCode Solved", value: 1000 },
-  ];
-
-  const [countValues, setCountValues] = useState(counters.map(() => 0));
-
-  useEffect(() => {
-    if (!extraVisible) return;
-
+  /* counter animation — shared (desktop drives via extraVisible,
+     mobile drives via its own inView ref in JSX) */
+  const runCounters = () => {
     counters.forEach((counter, index) => {
       let start = 0;
-      const end = counter.value;
       const interval = setInterval(() => {
         start++;
-        setCountValues((prev) => {
+        setCountValues(prev => {
           const updated = [...prev];
           updated[index] = start;
           return updated;
         });
-        if (start === end) clearInterval(interval);
+        if (start === counter.value) clearInterval(interval);
       }, 1500 / counter.value);
     });
-  }, [extraVisible]);
+  };
 
-  /* ===== IMAGE + TEXT ===== */
+  useEffect(() => {
+    if (!isMobile && extraVisible) runCounters();
+  }, [extraVisible, isMobile]);
+
+  /* =====================================================
+     DESKTOP DERIVED VALUES
+  ===================================================== */
+  const NAVBAR_HEIGHT = 80;
+
   const getImageWidth = () =>
     scrollProgress < 0.2 ? 100 :
-      scrollProgress < 0.6 ? 100 - ((scrollProgress - 0.4) / 0.2) * 50 :
-        50;
-
-  const NAVBAR_HEIGHT = 80;
+    scrollProgress < 0.6 ? 100 - ((scrollProgress - 0.4) / 0.2) * 50 :
+    50;
 
   const getImageTransform = () =>
     scrollProgress < 0.2
@@ -164,95 +224,248 @@ export function About() {
 
   const getTextOpacity = () =>
     scrollProgress < 0.4 ? 0 :
-      scrollProgress < 0.6 ? (scrollProgress - 0.4) / 0.2 :
-        1;
+    scrollProgress < 0.6 ? (scrollProgress - 0.4) / 0.2 :
+    1;
 
+  /* =====================================================
+     MOBILE InView REF for counter trigger
+  ===================================================== */
+  const mobileCounterRef = useRef<HTMLDivElement>(null);
+  const counterInView    = useInView(mobileCounterRef, { once: false, margin: "-10% 0px" });
+  const counterRan       = useRef(false);
+
+  useEffect(() => {
+    if (!isMobile) return;
+    if (counterInView && !counterRan.current) {
+      counterRan.current = true;
+      runCounters();
+    }
+    if (!counterInView) counterRan.current = false;
+  }, [counterInView, isMobile]);
+
+  /* =====================================================
+     RENDER
+  ===================================================== */
   return (
     <section id="about" className="about-wrapper">
-      {/* INTRO TITLE */}
+
+      {/* ── INTRO TITLE (same on desktop + mobile) ── */}
       <div className={`about-intro-screen ${titleVisible ? "show-title" : ""}`}>
         <h1>
           About <span className="grad">me?</span>
         </h1>
       </div>
 
-      {/* MAIN SCROLL AREA */}
-      <div ref={containerRef} className="about-scroll">
-        <div className="about-sticky">
-          {/* IMAGE */}
-          <div
-            className="about-image"
-            style={{ width: `${getImageWidth()}%`, transform: getImageTransform() }}
-          >
-            <img src="./temp.jpg" alt="Profile" />
+      {/* ══════════════════════════════════════════════
+          MOBILE LAYOUT  (≤ 992px)
+          Framer Motion scroll-triggered animations:
+            • image   → slides in from LEFT
+            • text    → slides in from RIGHT
+      ══════════════════════════════════════════════ */}
+      {isMobile ? (
+        <div className="about-scroll">
+          <div className="about-sticky">
+
+            {/* IMAGE — slides in from left */}
+            <motion.div
+              className="about-image"
+              variants={slideLeft}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: false, margin: "-5% 0px" }}
+            >
+              <img src="./temp.jpg" alt="Subramani" />
+            </motion.div>
+
+            {/* TEXT CARD — slides in from right */}
+            <motion.div
+              className="about-info info-show"
+              variants={slideRight}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: false, margin: "-5% 0px" }}
+            >
+              <div className="info-inner">
+                <h2 className="whoami-title">
+                  <span>Get to Know Me</span>
+                </h2>
+                <h3>AI Developer | ML, DL & Generative AI | Building Intelligent Solutions</h3>
+
+                <motion.p
+                  variants={fadeUp}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: false }}
+                >
+                  I'm Subramani, an AI-focused developer passionate about building
+                  intelligent, real-world solutions. I work across the AI stack —
+                  from Machine Learning and Deep Learning foundations to developing
+                  modern applications using Generative AI and intelligent systems.
+                </motion.p>
+
+                <motion.p
+                  variants={fadeUp}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: false }}
+                  transition={{ delay: 0.1 }}
+                >
+                  Beyond programming, I explore modern UI/UX design, motion, and
+                  interactive experiences to enhance how users engage with technology.
+                </motion.p>
+
+                <motion.p
+                  variants={fadeUp}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: false }}
+                  transition={{ delay: 0.2 }}
+                >
+                  I hold a Master of Computer Applications (M.C.A.) and have built
+                  hands-on projects in Deep Learning and AI systems. My technical
+                  expertise includes Python, PyTorch, TensorFlow, and data
+                  preprocessing.
+                </motion.p>
+              </div>
+            </motion.div>
+
           </div>
+        </div>
 
-          {/* INFO PANEL */}
-          <div
-            ref={infoRef}
-            className={`about-info ${infoVisible ? "info-show" : ""}`}
-            style={{
-              // WHOLE BOX HIDDEN UNTIL infoVisible === true
-              opacity: infoVisible ? getTextOpacity() : 0,
-              width: infoVisible
-                ? getImageWidth() > 60
-                  ? "0%"
-                  : "50%"
-                : "0%"
-            }}
-          >
-            <div className="info-inner">
-              <h2 className="whoami-title">
-                <span>Get to Know Me</span>
-              </h2>
-              <h3>
-                AI Developer | ML, DL & Generative AI | Building Intelligent Solutions
-              </h3>
+      ) : (
+        /* ══════════════════════════════════════════════
+            DESKTOP LAYOUT  (> 992px)
+            Original sticky scroll animation — untouched
+        ══════════════════════════════════════════════ */
+        <div ref={containerRef} className="about-scroll">
+          <div className="about-sticky">
 
-              <p>
-                I’m Subramani, an AI-focused developer passionate about building intelligent, real-world solutions.
-                I work across the AI stack — from Machine Learning and Deep Learning foundations to developing modern applications using Generative AI and intelligent systems.
-                My goal is to transform complex ideas into scalable and impactful solutions.
-              </p>
-
-              <p>
-                Beyond programming, I explore modern UI/UX design, motion, and interactive experiences to enhance how users engage with technology.
-                I believe the future of software lies in combining intelligent systems with intuitive design — creating products that are not only powerful but also seamless and user-friendly.
-              </p>
-
-              <p>
-                I hold a Master of Computer Applications (M.C.A.) and have built hands-on projects in Deep Learning and AI systems.
-                My technical expertise includes Python, PyTorch, TensorFlow, data preprocessing, and building AI-driven workflows, enabling me to develop efficient and production-ready intelligent solutions.
-              </p>
+            {/* IMAGE */}
+            <div
+              className="about-image"
+              style={{
+                width: `${getImageWidth()}%`,
+                transform: getImageTransform(),
+              }}
+            >
+              <img src="./temp.jpg" alt="Profile" />
             </div>
+
+            {/* INFO PANEL */}
+            <div
+              ref={infoRef}
+              className={`about-info ${infoVisible ? "info-show" : ""}`}
+              style={{
+                opacity: infoVisible ? getTextOpacity() : 0,
+                width: infoVisible
+                  ? getImageWidth() > 60 ? "0%" : "50%"
+                  : "0%",
+              }}
+            >
+              <div className="info-inner">
+                <h2 className="whoami-title">
+                  <span>Get to Know Me</span>
+                </h2>
+                <h3>
+                  AI Developer | ML, DL & Generative AI | Building Intelligent Solutions
+                </h3>
+                <p>
+                  I'm Subramani, an AI-focused developer passionate about building
+                  intelligent, real-world solutions. I work across the AI stack —
+                  from Machine Learning and Deep Learning foundations to developing
+                  modern applications using Generative AI and intelligent systems.
+                  My goal is to transform complex ideas into scalable and impactful
+                  solutions.
+                </p>
+                <p>
+                  Beyond programming, I explore modern UI/UX design, motion, and
+                  interactive experiences to enhance how users engage with technology.
+                  I believe the future of software lies in combining intelligent
+                  systems with intuitive design.
+                </p>
+                <p>
+                  I hold a Master of Computer Applications (M.C.A.) and have built
+                  hands-on projects in Deep Learning and AI systems. My technical
+                  expertise includes Python, PyTorch, TensorFlow, data preprocessing,
+                  and building AI-driven workflows.
+                </p>
+              </div>
+            </div>
+
           </div>
         </div>
-      </div>
+      )}
 
-      {/* EXTRA SECTION */}
-      <div ref={extraRef} className={`about-extra ${extraVisible ? "extra-show" : ""}`}>
-        <div className="about-counters">
-          {counters.map((c, i) => (
-            <div key={i} className="counter-box">
-              <c.icon size={42} className="counter-icon" />
-              <h3>{countValues[i]}+</h3>
-              <p>{c.label}</p>
-            </div>
-          ))}
+      {/* ── COUNTERS ── */}
+      {isMobile ? (
+        <motion.div
+          ref={mobileCounterRef}
+          className="about-extra extra-show"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: false, margin: "-10% 0px" }}
+        >
+          <div className="about-counters">
+            {counters.map((c, i) => (
+              <motion.div key={i} className="counter-box" variants={counterVariant}>
+                <c.icon size={42} className="counter-icon" />
+                <h3>{countValues[i]}+</h3>
+                <p>{c.label}</p>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      ) : (
+        <div
+          ref={extraRef}
+          className={`about-extra ${extraVisible ? "extra-show" : ""}`}
+        >
+          <div className="about-counters">
+            {counters.map((c, i) => (
+              <div key={i} className="counter-box">
+                <c.icon size={42} className="counter-icon" />
+                <h3>{countValues[i]}+</h3>
+                <p>{c.label}</p>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
-      {/* HOBBIES SECTION */}
-      <div className={`about-hobbies ${hobbiesVisible ? "hobbies-show" : "hobbies-hidden"}`}>
-        <h2>Hobbies</h2>
-        <div className="hobby-grid">
-          <div className="hobby">🎧 Listening to Music</div>
-          <div className="hobby">📷 Photography</div>
-          <div className="hobby">🎮 Gaming</div>
-          <div className="hobby">🏀 Sports & Fitness</div>
-          <div className="hobby">🏏 Playing Cricket</div>
+      {/* ── HOBBIES ── */}
+      {isMobile ? (
+        <motion.div
+          className="about-hobbies"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: false, margin: "-5% 0px" }}
+        >
+          <motion.h2 variants={fadeUp}>Hobbies</motion.h2>
+          <motion.div className="hobby-grid" variants={staggerContainer}>
+            {["🎧 Listening to Music", "📷 Photography", "🎮 Gaming",
+              "🏀 Sports & Fitness", "🏏 Playing Cricket"].map((h, i) => (
+              <motion.div key={i} className="hobby" variants={hobbyVariant}>
+                {h}
+              </motion.div>
+            ))}
+          </motion.div>
+        </motion.div>
+      ) : (
+        <div
+          className={`about-hobbies ${hobbiesVisible ? "hobbies-show" : "hobbies-hidden"}`}
+        >
+          <h2>Hobbies</h2>
+          <div className="hobby-grid">
+            {["🎧 Listening to Music", "📷 Photography", "🎮 Gaming",
+              "🏀 Sports & Fitness", "🏏 Playing Cricket"].map((h, i) => (
+              <div key={i} className="hobby">{h}</div>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
+
     </section>
   );
 }

@@ -23,7 +23,7 @@ export function Gallery({ theme, onOpenGalleryPage }: GalleryProps) {
       ref={sectionRef}
       style={{
         width: "100%",
-        minHeight: "100vh",
+        minHeight: "70vh",
         backgroundColor: "var(--gallery-bg)",
         color: "var(--gallery-text)",
         position: "relative",

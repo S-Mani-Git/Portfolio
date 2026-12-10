@@ -1,8 +1,13 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Sun, Moon } from 'lucide-react';
 
-export function Navbar() {
+interface NavbarProps {
+  theme: 'light' | 'dark';
+  setTheme: (t: 'light' | 'dark') => void;
+}
+
+export function Navbar({ theme, setTheme }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -23,32 +28,34 @@ export function Navbar() {
     }
   };
 
+  const toggleTheme = () => setTheme(theme === 'light' ? 'dark' : 'light');
+
   return (
     <>
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        className={`fixed top-3 left-0 right-0 z-50 transition-all duration-500 ${scrolled
-          ? 'bg-white/90 dark:bg-black/80 backdrop-blur-xl border-b border-gray-200 dark:border-white/10'
-          : 'bg-transparent'
-          }`}
+        className={`fixed top-3 left-0 right-0 z-50 transition-all duration-500 ${
+          scrolled
+            ? 'bg-white/90 dark:bg-black/80 backdrop-blur-xl border-b border-gray-200 dark:border-white/10'
+            : 'bg-transparent'
+        }`}
       >
         <div className="relative w-full px-6 py-4 flex items-center justify-center">
 
-          {/* LEFT: KD Logo + Name + Subtitle */}
+          {/* LEFT: Logo + Name */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             className="absolute left-4 top-1/2 -translate-y-1/2 flex items-center gap-3"
           >
-            {/* KD Logo (smaller circle) */}
-          <div
-  style={{ width: "30px", height: "30px", minWidth: "30px", minHeight: "30px" }}
-  className="rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shrink-0"
->
-  <span className="text-white font-bold text-sm">SM</span>
-</div>
-            {/* Name + Subtitle */}
+            <div
+              style={{ width: '30px', height: '30px', minWidth: '30px', minHeight: '30px' }}
+              className="rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shrink-0"
+            >
+              <span className="text-white font-bold text-sm">SM</span>
+            </div>
+
             <div className="flex flex-col">
               <span className="text-gray-900 dark:text-white font-semibold text-base md:text-lg">
                 Subramani
@@ -59,7 +66,7 @@ export function Navbar() {
             </div>
           </motion.div>
 
-          {/* CENTER: Nav Links */}
+          {/* CENTER: Nav Links (desktop only) */}
           <div className="hidden md:flex justify-center gap-6 lg:gap-12">
             {navItems.map((item, idx) => (
               <motion.button
@@ -71,22 +78,41 @@ export function Navbar() {
                 className="text-gray-900 dark:text-white/80 hover:text-blue-500 dark:hover:text-purple-400 transition-colors text-sm lg:text-base xl:text-xl font-semibold relative group"
               >
                 {item}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-600 group-hover:w-full transition-all duration-300"></span>
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-600 group-hover:w-full transition-all duration-300" />
               </motion.button>
             ))}
           </div>
 
-          {/* RIGHT: Mobile menu button */}
-          <button
-            className="md:hidden absolute right-4 top-1/2 -translate-y-1/2 text-gray-900 dark:text-white"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
-            {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
-          </button>
+          {/* RIGHT: theme toggle + hamburger (mobile) */}
+          <div className="md:hidden absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-3">
+
+            {/* ── THEME TOGGLE — inside navbar on mobile ── */}
+            <motion.button
+  whileTap={{ scale: 0.85 }}
+  onClick={toggleTheme}
+  aria-label="Toggle theme"
+  className="flex items-center justify-center hover:opacity-70 transition-opacity"
+>
+  {theme === 'light'
+    ? <Moon className="w-5 h-5 text-gray-800" />
+    : <Sun className="w-5 h-5 text-white" />
+  }
+</motion.button>
+
+            {/* ── HAMBURGER ── */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="text-gray-900 dark:text-white"
+              aria-label="Toggle menu"
+            >
+              {mobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
+            </button>
+          </div>
+
         </div>
       </motion.nav>
 
-      {/* Mobile Menu */}
+      {/* Mobile full-screen menu */}
       {mobileMenuOpen && (
         <motion.div
           initial={{ opacity: 0, x: '100%' }}
@@ -101,7 +127,7 @@ export function Navbar() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: idx * 0.05 }}
               onClick={() => scrollToSection(item)}
-              className="text-gray-900 dark:text-white text-2xl md:text-3xl hover:text-blue-500 dark:hover:text-purple-400 transition-colors font-semibold"
+              className="text-gray-900 dark:text-white text-2xl hover:text-blue-500 dark:hover:text-purple-400 transition-colors font-semibold"
             >
               {item}
             </motion.button>
