@@ -9,18 +9,18 @@ export function ProjectsFeed() {
       title: "Mental Health Analyzer",
       desc: "Predicts mental health status using Deep Learning.",
       images: [
-        "/gallery/Projects/m.png",
-        "/gallery/Projects/m2.jpeg",
+        "/gallery/Projects/m.jpg",
+        "/gallery/Projects/m2.jpg",
       ],
     },
     {
       title: "ProfileX Data Preprocessor",
       desc: "A tool to preprocess and augment Data for better model training.",
       images: [
-        "/gallery/Projects/profilex.jpeg",
-        "/gallery/Projects/profilex2.jpeg",
-        "/gallery/Projects/profilex3.jpeg",
-        "/gallery/Projects/profilex4.jpeg",
+        "/gallery/Projects/profilex.jpg",
+        "/gallery/Projects/profilex2.jpg",
+        "/gallery/Projects/profilex3.jpg",
+        "/gallery/Projects/profilex4.jpg",
       ],
     },
   ];
