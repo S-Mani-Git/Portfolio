@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, type Variants } from "framer-motion";
 import { Code, Timer, Cpu } from "lucide-react";
 import "./About.css";
 
@@ -26,48 +26,48 @@ function useIsMobile() {
 /* =====================================================
    FRAMER MOTION VARIANTS  (mobile animations)
 ===================================================== */
-const fadeUp = {
+const fadeUp: Variants = {
   hidden: { opacity: 0, y: 50 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 0.7, ease: "easeOut" },
   },
 };
 
-const slideLeft = {
+const slideLeft: Variants = {
   hidden: { opacity: 0, x: -70 },
   visible: {
     opacity: 1,
     x: 0,
-    transition: { duration: 0.75, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 0.75, ease: "easeOut" },
   },
 };
 
-const slideRight = {
+const slideRight: Variants = {
   hidden: { opacity: 0, x: 70 },
   visible: {
     opacity: 1,
     x: 0,
-    transition: { duration: 0.75, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 0.75, ease: "easeOut" },
   },
 };
 
-const staggerContainer = {
+const staggerContainer: Variants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.15 } },
 };
 
-const counterVariant = {
+const counterVariant: Variants = {
   hidden: { opacity: 0, scale: 0.75 },
   visible: {
     opacity: 1,
     scale: 1,
-    transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 0.55, ease: "easeOut" },
   },
 };
 
-const hobbyVariant = {
+const hobbyVariant: Variants = {
   hidden: { opacity: 0, y: 24 },
   visible: {
     opacity: 1,
@@ -123,7 +123,7 @@ export function About() {
       if (!containerRef.current) return;
       const rect     = containerRef.current.getBoundingClientRect();
       const scrolled = Math.max(0, NAVBAR_HEIGHT + IMAGE_STOP_OFFSET - rect.top);
-      const progress = Math.min(scrolled / (window.innerHeight * 0.25), 1);
+      const progress = Math.min(scrolled / (window.innerHeight * 0.2), 1);
       setScrollProgress(progress);
     };
 
@@ -145,7 +145,7 @@ export function About() {
             setInfoVisible(true);
             setTimeout(() => {
               document.querySelector(".whoami-title")?.classList.add("type");
-            }, 200);
+            }, 1000);
           }, 1000);
         } else if (!entry.isIntersecting) {
           triggered = false;
@@ -213,7 +213,7 @@ export function About() {
   const NAVBAR_HEIGHT = 80;
 
   const getImageWidth = () =>
-    scrollProgress < 0.2 ? 100 :
+    scrollProgress < 0.8 ? 100 :
     scrollProgress < 0.6 ? 100 - ((scrollProgress - 0.4) / 0.2) * 50 :
     50;
 
@@ -274,7 +274,7 @@ export function About() {
               whileInView="visible"
               viewport={{ once: false, margin: "-5% 0px" }}
             >
-              <img src="./temp.jpg" alt="Subramani" />
+              <img src="./about.jpg" alt="SUBRAMANI" />
             </motion.div>
 
             {/* TEXT CARD — slides in from right */}
@@ -297,7 +297,7 @@ export function About() {
                   whileInView="visible"
                   viewport={{ once: false }}
                 >
-                  I'm Subramani, an AI-focused developer passionate about building
+                  I'm SUBRAMANI, an AI-focused developer passionate about building
                   intelligent, real-world solutions. I work across the AI stack —
                   from Machine Learning and Deep Learning foundations to developing
                   modern applications using Generative AI and intelligent systems.
@@ -348,7 +348,7 @@ export function About() {
                 transform: getImageTransform(),
               }}
             >
-              <img src="./temp.jpg" alt="Profile" />
+              <img src="./about.jpg" alt="Profile" />
             </div>
 
             {/* INFO PANEL */}
@@ -370,7 +370,7 @@ export function About() {
                   AI Developer | ML, DL & Generative AI | Building Intelligent Solutions
                 </h3>
                 <p>
-                  I'm Subramani, an AI-focused developer passionate about building
+                  I'm SUBRAMANI, an AI-focused developer passionate about building
                   intelligent, real-world solutions. I work across the AI stack —
                   from Machine Learning and Deep Learning foundations to developing
                   modern applications using Generative AI and intelligent systems.

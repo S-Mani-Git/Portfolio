@@ -56,20 +56,24 @@ export function Gallery({ theme, onOpenGalleryPage }: GalleryProps) {
       {/* ===== HERO IMAGE + CONTENT ===== */}
       <div className="gallery-hero-wrapper">
         {/* IMAGE ZOOM-IN ON LOAD */}
-        <motion.img
-          src="./1 (2).jpg"
-          alt="hero"
-          initial={{ scale: 2, opacity: 0 }}
-          animate={loaded && isInView ? { scale: 1, opacity: 1 } : {}}
-          transition={{ duration: 2, ease: "easeOut" }}
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            filter: "brightness(var(--gallery-img-brightness))",
-            transition: "filter 0.35s ease",
-          }}
-        />
+       <motion.video
+  src="/gallery.mp4"
+  autoPlay
+  muted
+  loop
+  playsInline
+  preload="auto"
+  initial={{ scale: 1, opacity: 0 }}
+  animate={loaded && isInView ? { scale: 1, opacity: 1 } : {}}
+  transition={{ duration: 2, ease: "easeOut" }}
+  style={{
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
+    objectPosition: "center",
+    filter: "brightness(var(--gallery-img-brightness))",
+  }}
+/>
 
         {/* TEXT + BUTTON ENTRANCE */}
         <motion.div

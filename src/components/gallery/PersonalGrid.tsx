@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const images = import.meta.glob("/src/assets/Personal/*.{jpg,jpeg,png,gif}", {
+const images = import.meta.glob("/src/assets/Personal/*.{jpg,jpeg,png,gif,mp4}", {
   eager: true,
 });
 

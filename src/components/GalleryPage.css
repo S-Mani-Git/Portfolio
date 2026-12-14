@@ -372,9 +372,11 @@
 .g-cimg {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit:  contain;
+  object-position: center;
+  display: block;
   border-radius: 16px;
-  transition: .3s;
+  transition: all 0.3s ease;
 }
 
 .g-project-card:hover .g-cimg {

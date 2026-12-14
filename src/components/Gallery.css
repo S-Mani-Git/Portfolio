@@ -21,9 +21,17 @@
 /* ===== HERO IMAGE WRAPPER ===== */
 .gallery-hero-wrapper {
   width: 100%;
-  height: 85vh;
+  height: 100vh;
   position: relative;
   overflow: hidden;
+}
+
+.gallery-hero-wrapper video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
 }
 
 @media (max-width: 768px) {

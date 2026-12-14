@@ -1,4 +1,4 @@
-# 🚀 SM Portfolio — Subramani's Personal Portfolio
+# 🚀 SM Portfolio — SUBRAMANI's Personal Portfolio
 
 A sleek, fully responsive personal portfolio website built with **React + TypeScript + Vite**, featuring smooth animations, dark/light theme toggle, an intro video splash screen, and sections for About, Projects, Gallery, Skills, Certificates, Resume, Blog, and Contact.
 
@@ -144,10 +144,10 @@ Simply connect your GitHub repository to Vercel and it will auto-deploy on every
 
 | Platform   | Link |
 |------------|------|
-| 📧 Email   | [subramani@email.com](mailto:subramani@email.com) |
-| 💼 LinkedIn | [linkedin.com/in/subramani](https://linkedin.com) |
-| 🐙 GitHub  | [github.com/subramani](https://github.com) |
-| 📸 Instagram | [instagram.com/subramani](https://instagram.com) |
+| 📧 Email   | [SUBRAMANI@email.com](mailto:SUBRAMANI@email.com) |
+| 💼 LinkedIn | [linkedin.com/in/SUBRAMANI](https://linkedin.com) |
+| 🐙 GitHub  | [github.com/SUBRAMANI](https://github.com) |
+| 📸 Instagram | [instagram.com/SUBRAMANI](https://instagram.com) |
 
 ---
 
@@ -157,4 +157,4 @@ This project is for personal portfolio use. Feel free to use it as inspiration �
 
 ---
 
-<p align="center">Made with ❤️ by <strong>Subramani</strong> · © 2026</p>
+<p align="center">Made with ❤️ by <strong>SUBRAMANI</strong> · © 2026</p>

@@ -6,21 +6,22 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 export function ProjectsFeed() {
   const projects = [
     {
-      title: "Mental Health Analyzer",
-      desc: "Predicts mental health status using Deep Learning.",
+      title: "Aerial Detection for Find and Rescue Operation",
+      desc: "Detect Peoples Aerial to find and rescue operation(SOS).",
       images: [
-        "/gallery/Projects/m.jpg",
-        "/gallery/Projects/m2.jpg",
+        "/gallery/Projects/Aerial.jpg",
+        "/gallery/Projects/Aerial1.jpg",
+        "/gallery/Projects/Aerial2.png",
       ],
     },
     {
-      title: "ProfileX Data Preprocessor",
-      desc: "A tool to preprocess and augment Data for better model training.",
+      title: "Fruit Detection Calorie Finder",
+      desc: "Used for Detect fruits and also fruits calorie within minitues.",
       images: [
-        "/gallery/Projects/profilex.jpg",
-        "/gallery/Projects/profilex2.jpg",
-        "/gallery/Projects/profilex3.jpg",
-        "/gallery/Projects/profilex4.jpg",
+        "/gallery/Projects/Fruit.jpg",
+        "/gallery/Projects/Fruit0.jpg",
+         "/gallery/Projects/Fruit1.png",
+       
       ],
     },
   ];

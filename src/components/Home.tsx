@@ -98,7 +98,7 @@ export function Home({ theme }: HeroProps) {
       <div
         className="hero-bg"
         style={{
-          backgroundImage: `url(${theme === "light" ? "white.png" : "black.png"
+          backgroundImage: `url(${theme === "light" ? "w22.jpg" : "b22.jpg"
             })`,
         }}
       />
@@ -112,8 +112,8 @@ export function Home({ theme }: HeroProps) {
         {/* ── MOBILE ONLY: circular profile photo ── */}
         <motion.div className="hero-avatar-wrap" variants={itemVariants}>
           <img
-            src="/black.png"
-            alt="Subramani"
+            src={theme === "light" ? "/w22.jpg" : "/b22.jpg"}
+            alt="SUBRAMANI"
             className="hero-avatar"
           />
         </motion.div>
