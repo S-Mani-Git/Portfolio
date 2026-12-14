@@ -3,18 +3,12 @@ import { motion, AnimatePresence } from "framer-motion";
 
 export function AchievementsFeed() {
   const achievements = [
+   
     {
-      title: "🏆 1000 Leetcode Questions Solved",
-      img: "/gallery/Achievements/leet.jpg",
+      title: "🤵🏻 VC HOST | MADRAS HIGH COURT-MADURAI BENCH",
+      img: "/gallery/Achievements/vc.jpg",
     },
-    {
-      title: "🤵🏻 Technical Lead at AI Club SCET",
-      img: "/gallery/Achievements/techlead.jpg",
-    },
-    {
-      title: "Qualified for TCS CodeVita Seasone 13 2025",
-      img: "/gallery/Achievements/TCS.jpg",
-    },
+   
   ];
 
   return (
