@@ -16,7 +16,7 @@ export function FloatingNav() {
       href: '',
       label: 'LeetCode'
     },
-    { icon: Mail, href: 'mailto:test12345@gmail.com', label: 'Email' },
+    { icon: Mail, href: 'mailto:iamram376@gmail.com', label: 'Email' },
   ];
 
   return (

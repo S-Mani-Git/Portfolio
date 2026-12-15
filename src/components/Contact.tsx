@@ -63,16 +63,16 @@ export function Contact({ theme }: ContactProps) {
   };
 
   const contactInfo = [
-    { icon: Mail, label: "Email", value: "test12345@gmail.com" },
-    { icon: Phone, label: "Phone", value: "+91 1234567890" },
-    { icon: MapPin, label: "Location", value: "Vedasandur, Tamil Nadu, India" },
+    { icon: Mail, label: "Email", value: "iamram376@gmail.com" },
+    { icon: Phone, label: "Phone", value: "-" },
+    { icon: MapPin, label: "Location", value: "Madurai, Tamil Nadu, India" },
   ];
 
   const quickLinks = [
     { icon: Github, url: " " },
     { icon: Linkedin, url: " " },
-    { icon: Mail, url: "mailto:test12345@gmail.com" },
-    { icon: MessageCircle, url: "https://wa.me/+911234567890" },
+    { icon: Mail, url: "mailto:iamram376@gmail.com.com" },
+    { icon: MessageCircle, url: "https://wa.me/-" },
     { icon: Instagram, url: " " },
   ];
 

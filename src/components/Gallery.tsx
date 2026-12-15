@@ -63,7 +63,7 @@ export function Gallery({ theme, onOpenGalleryPage }: GalleryProps) {
   loop
   playsInline
   preload="auto"
-  initial={{ scale: 1, opacity: 0 }}
+  initial={{ scale: 2, opacity: 0 }}
   animate={loaded && isInView ? { scale: 1, opacity: 1 } : {}}
   transition={{ duration: 2, ease: "easeOut" }}
   style={{
@@ -72,6 +72,8 @@ export function Gallery({ theme, onOpenGalleryPage }: GalleryProps) {
     objectFit: "cover",
     objectPosition: "center",
     filter: "brightness(var(--gallery-img-brightness))",
+     transition: "filter 0.35s ease",
+          
   }}
 />
 

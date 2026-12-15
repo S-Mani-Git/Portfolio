@@ -26,8 +26,8 @@ export function Home({ theme }: HeroProps) {
 
   const connectLinks = [
     { img: linkedinLogo, link: " " },
-    { img: gmailLogo, link: "mailto:test12345@gmail.com" },
-    { img: whatsappLogo, link: "https://wa.me/+919876543210" },
+    { img: gmailLogo, link: "mailto:iamram376@gmail.com" },
+    { img: whatsappLogo, link: "https://wa.me/-" },
     { img: instagramLogo, link: " " },
     { img: facebookLogo, link: " " },
   ];
@@ -152,9 +152,9 @@ export function Home({ theme }: HeroProps) {
 
         <motion.div className="hero-info" variants={itemVariants}>
           {[
-            { label: "📍 Location", value: "Vedasandur, Tamilnadu, India" },
+            { label: "📍 Location", value: "Madurai, Tamilnadu, India" },
             { label: "💼 Expertise", value: "AI/ML, Problem Solving" },
-            { label: "📞 Contact", value: "test12345@gmail.com" },
+            { label: "📞 Contact", value: "iamram376@gmail.com" },
           ].map((info, i) => (
             <motion.div
               key={i}

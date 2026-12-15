@@ -33,6 +33,7 @@ const ROWS: SkillRow[][] = [
         { name: "C", level: 80 },
         { name: "C++", level: 85 },
         { name: "Java", level: 70 },
+         { name: "PHP", level: 90 },
       ],
     },
     {
@@ -42,6 +43,8 @@ const ROWS: SkillRow[][] = [
         { name: "CSS", level: 90 },
         { name: "JavaScript", level: 85 },
         { name: "React", level: 80 },
+         { name: "Node.js", level: 75 },
+          { name: "vite", level: 70 },
       ],
     },
     {
@@ -50,6 +53,7 @@ const ROWS: SkillRow[][] = [
         { name: "MySQL", level: 80 },
         { name: "MongoDB", level: 75 },
         { name: "Git", level: 85 },
+         { name: "PostgreSQL", level: 79 },
       ],
     },
     {
@@ -57,9 +61,19 @@ const ROWS: SkillRow[][] = [
       items: [
         { name: "TensorFlow", level: 70 },
         { name: "PyTorch", level: 75 },
-        { name: "OpenCV", level: 80 },
-        { name: "Faster R-CNN", level: 80 },
+        { name: "OpenCV", level: 90 },
+        { name: "Keras", level: 80 },
+        { name: "Numpy", level: 85 },
+        { name: "Pandas", level: 80 },
+      ],
+    },
+    {
+      title: "Mobile Development",
+      items: [
+        { name: "Android Studio", level: 90 },
         { name: "Flutter", level: 80 },
+       { name: "Firebase", level: 80 },
+       { name: "Firebase", level: 80 },
       ],
     },
   ],
@@ -71,7 +85,8 @@ const ROWS: SkillRow[][] = [
         { name: "Machine Learning", level: 90 },
         { name: "Deep Learning", level: 88 },
         { name: "YOLO Object Detection", level: 80 },
-        { name: "Explainable AI (XAI)", level: 75 },
+         { name: "Faster R-CNN", level: 80 },
+        
       ],
     },
     {
